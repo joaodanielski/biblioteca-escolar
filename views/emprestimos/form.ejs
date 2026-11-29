@@ -1,0 +1,30 @@
+<%- include('../partials/header', { titulo: 'Novo empréstimo' }) %>
+
+<h2>Novo empréstimo</h2>
+<% if (erro) { %><div class="alert alert-danger"><%= erro %></div><% } %>
+
+<form method="POST" action="/emprestimos" style="max-width: 450px;">
+  <label class="form-label">Usuário</label>
+  <select class="form-select mb-2" name="usuarioId" required>
+    <option value="">Selecione...</option>
+    <% usuarios.forEach(u => { %>
+      <option value="<%= u.id %>"><%= u.nome %> (<%= u.perfil %>)</option>
+    <% }) %>
+  </select>
+
+  <label class="form-label">Livro (só disponíveis)</label>
+  <select class="form-select mb-2" name="livroId" required>
+    <option value="">Selecione...</option>
+    <% livros.forEach(l => { %>
+      <option value="<%= l.id %>"><%= l.titulo %> (<%= l.quantidade %> disponível)</option>
+    <% }) %>
+  </select>
+
+  <label class="form-label">Devolução prevista</label>
+  <input class="form-control mb-3" type="date" name="dataDevolucaoPrevista" required>
+
+  <button class="btn btn-success">Salvar</button>
+  <a href="/emprestimos" class="btn btn-secondary">Cancelar</a>
+</form>
+
+<%- include('../partials/footer') %>

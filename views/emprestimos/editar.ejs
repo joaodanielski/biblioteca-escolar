@@ -1,0 +1,20 @@
+<%- include('../partials/header', { titulo: 'Editar empréstimo' }) %>
+
+<h2>Editar empréstimo</h2>
+<% if (erro) { %><div class="alert alert-danger"><%= erro %></div><% } %>
+
+<p>
+  <strong>Usuário:</strong> <%= e.usuario ? e.usuario.nome : '-' %><br>
+  <strong>Livro:</strong> <%= e.livro ? e.livro.titulo : '-' %>
+</p>
+
+<form method="POST" action="/emprestimos/<%= e.id %>?_method=PUT" style="max-width: 450px;">
+  <label class="form-label">Devolução prevista</label>
+  <input class="form-control mb-3" type="date" name="dataDevolucaoPrevista"
+         value="<%= e.dataDevolucaoPrevista %>" required>
+
+  <button class="btn btn-success">Salvar</button>
+  <a href="/emprestimos" class="btn btn-secondary">Cancelar</a>
+</form>
+
+<%- include('../partials/footer') %>
