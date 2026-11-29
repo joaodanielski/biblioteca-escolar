@@ -1,20 +1,19 @@
 const express = require('express');
 const router = express.Router();
-const { autenticado, permitir } = require('../middlewares/auth');
-const c = require('../controllers/emprestimoController');
+const { autenticadoApi, permitirApi } = require('../../middlewares/apiAuth');
+const c = require('../../controllers/api/emprestimoApiController');
 
-router.use(autenticado);
+router.use(autenticadoApi);
 
-// qualquer usuário logado vê os próprios empréstimos
+// qualquer usuário autenticado vê os próprios empréstimos
 // (fica antes de '/:id' para não ser confundida com um id)
 router.get('/meus', c.meus);
 
 // gestão: admin e bibliotecário
-const gestao = permitir('admin', 'bibliotecario');
+const gestao = permitirApi('admin', 'bibliotecario');
 router.get('/', gestao, c.listar);
-router.get('/novo', gestao, c.formNovo);
+router.get('/:id', gestao, c.buscar);
 router.post('/', gestao, c.criar);
-router.get('/:id/editar', gestao, c.formEditar);
 router.put('/:id', gestao, c.atualizar);
 router.post('/:id/devolver', gestao, c.devolver);
 router.delete('/:id', gestao, c.excluir);

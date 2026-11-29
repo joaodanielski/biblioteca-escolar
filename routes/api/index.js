@@ -7,5 +7,6 @@ router.use('/usuarios', require('./usuarios'));
 
 // Yada: router.use('/livros', require('./livros')); etc.
 // Felipetto: router.use('/emprestimos', require('./emprestimos'));
+router.use('/emprestimos', require('./emprestimos'));
 
 module.exports = router;
