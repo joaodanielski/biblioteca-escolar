@@ -18,7 +18,7 @@
       <li class="nav-item"><a class="nav-link" href="/categorias">Categorias</a></li>
     <% } %>
 
-    <li class="nav-item"><a class="nav-link" href="/emprestimos">Empréstimos</a></li>
+    <li class="nav-item"><a class="nav-link" href="<%= usuario.perfil === 'aluno' ? '/emprestimos/meus' : '/emprestimos' %>">Empréstimos</a></li>
 
     <% if (usuario.perfil === 'admin') { %>
       <li class="nav-item"><a class="nav-link" href="/usuarios">Usuários</a></li>
