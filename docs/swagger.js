@@ -10,6 +10,7 @@ module.exports = {
   tags: [
     { name: 'Autenticação' },
     { name: 'Usuários', description: 'Somente perfil admin' },
+    { name: 'Empréstimos', description: 'Gestão: admin e bibliotecário. /meus: qualquer usuário autenticado' },
     // Yada/Felipetto: adicionem aqui as tags de vocês (Livros, Autores, Categorias, Empréstimos)
   ],
   components: {
@@ -95,6 +96,7 @@ module.exports = {
   paths: {
     ...require('./paths/auth'),
     ...require('./paths/usuarios'),
+    ...require('./paths/emprestimos'),
     // Yada:      ...require('./paths/livros'), ...require('./paths/autores'), ...require('./paths/categorias'),
     // Felipetto: ...require('./paths/emprestimos'),
   },
