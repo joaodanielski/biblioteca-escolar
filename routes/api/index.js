@@ -5,8 +5,9 @@ const authApi = require('../../controllers/api/authApiController');
 router.post('/login', authApi.login);            // pública
 router.use('/usuarios', require('./usuarios'));
 
-// Yada: router.use('/livros', require('./livros')); etc.
-// Felipetto: router.use('/emprestimos', require('./emprestimos'));
+router.use('/livros', require('./livros'));
+router.use('/autores', require('./autores'));
+router.use('/categorias', require('./categorias'));
 router.use('/emprestimos', require('./emprestimos'));
 
 module.exports = router;
