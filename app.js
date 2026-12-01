@@ -35,6 +35,9 @@ const { autenticado, permitir } = require('./middlewares/auth');
 app.use(require('./routes/auth'));
 app.use('/usuarios', require('./routes/usuarios'));
 app.use('/emprestimos', require('./routes/emprestimos'));
+app.use('/livros', require('./routes/livros'));
+app.use('/autores', require('./routes/autores'));
+app.use('/categorias', require('./routes/categorias'));
 app.get('/', autenticado, (req, res) => res.render('home'));
 
 const PORT = process.env.PORT || 3000;

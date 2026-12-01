@@ -1,0 +1,48 @@
+<%- include('../partials/header', { titulo: 'Livros' }) %>
+
+<% const equipe = ['admin', 'bibliotecario'].includes(usuario.perfil); %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Livros</h2>
+  <% if (equipe) { %>
+    <a href="/livros/novo" class="btn btn-primary">Novo livro</a>
+  <% } %>
+</div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Autores</th>
+      <th>Categoria</th>
+      <th>Ano</th>
+      <th>Disponíveis</th>
+      <% if (equipe) { %><th>Ações</th><% } %>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (livros.length === 0) { %>
+      <tr><td colspan="6" class="text-center">Nenhum livro cadastrado.</td></tr>
+    <% } %>
+    <% livros.forEach(l => { %>
+      <tr>
+        <td><%= l.titulo %></td>
+        <td><%= l.autores.map(a => a.nome).join(', ') || '-' %></td>
+        <td><%= l.categoria ? l.categoria.nome : '-' %></td>
+        <td><%= l.anoPublicacao || '-' %></td>
+        <td><%= l.quantidade %></td>
+        <% if (equipe) { %>
+          <td class="d-flex gap-2">
+            <a href="/livros/<%= l.id %>/editar" class="btn btn-sm btn-warning">Editar</a>
+            <form method="POST" action="/livros/<%= l.id %>?_method=DELETE"
+                  onsubmit="return confirm('Excluir este livro?')">
+              <button class="btn btn-sm btn-danger">Excluir</button>
+            </form>
+          </td>
+        <% } %>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>

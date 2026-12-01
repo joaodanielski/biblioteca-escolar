@@ -1,0 +1,16 @@
+<%- include('../partials/header', { titulo: 'Livros da categoria' }) %>
+
+<h2>Livros da categoria "<%= categoria.nome %>"</h2>
+
+<ul class="list-group mb-3" style="max-width: 600px;">
+  <% if (categoria.livros.length === 0) { %>
+    <li class="list-group-item">Nenhum livro nesta categoria.</li>
+  <% } %>
+  <% categoria.livros.forEach(l => { %>
+    <li class="list-group-item"><%= l.titulo %><%= l.anoPublicacao ? ' (' + l.anoPublicacao + ')' : '' %></li>
+  <% }) %>
+</ul>
+
+<a href="/categorias" class="btn btn-secondary">Voltar</a>
+
+<%- include('../partials/footer') %>

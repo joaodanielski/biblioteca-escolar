@@ -1,0 +1,13 @@
+<%- include('../partials/header', { titulo: 'Categoria' }) %>
+
+<h2><%= c ? 'Editar categoria' : 'Nova categoria' %></h2>
+<% if (erro) { %><div class="alert alert-danger"><%= erro %></div><% } %>
+
+<form method="POST" action="<%= c ? '/categorias/' + c.id + '?_method=PUT' : '/categorias' %>" style="max-width: 450px;">
+  <input class="form-control mb-3" type="text" name="nome" placeholder="Nome"
+         value="<%= c ? c.nome : '' %>" required>
+  <button class="btn btn-success">Salvar</button>
+  <a href="/categorias" class="btn btn-secondary">Cancelar</a>
+</form>
+
+<%- include('../partials/footer') %>

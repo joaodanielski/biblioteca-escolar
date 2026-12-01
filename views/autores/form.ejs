@@ -1,0 +1,15 @@
+<%- include('../partials/header', { titulo: 'Autor' }) %>
+
+<h2><%= a ? 'Editar autor' : 'Novo autor' %></h2>
+<% if (erro) { %><div class="alert alert-danger"><%= erro %></div><% } %>
+
+<form method="POST" action="<%= a ? '/autores/' + a.id + '?_method=PUT' : '/autores' %>" style="max-width: 450px;">
+  <input class="form-control mb-2" type="text" name="nome" placeholder="Nome"
+         value="<%= a ? a.nome : '' %>" required>
+  <input class="form-control mb-3" type="text" name="nacionalidade" placeholder="Nacionalidade (opcional)"
+         value="<%= a && a.nacionalidade ? a.nacionalidade : '' %>">
+  <button class="btn btn-success">Salvar</button>
+  <a href="/autores" class="btn btn-secondary">Cancelar</a>
+</form>
+
+<%- include('../partials/footer') %>

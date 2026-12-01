@@ -1,0 +1,38 @@
+<%- include('../partials/header', { titulo: 'Livro' }) %>
+
+<h2><%= l ? 'Editar livro' : 'Novo livro' %></h2>
+<% if (erro) { %><div class="alert alert-danger"><%= erro %></div><% } %>
+
+<form method="POST" action="<%= l ? '/livros/' + l.id + '?_method=PUT' : '/livros' %>" style="max-width: 450px;">
+  <label class="form-label">Título</label>
+  <input class="form-control mb-2" type="text" name="titulo"
+         value="<%= l ? l.titulo : '' %>" required>
+
+  <label class="form-label">Ano de publicação</label>
+  <input class="form-control mb-2" type="number" name="anoPublicacao"
+         value="<%= l && l.anoPublicacao ? l.anoPublicacao : '' %>">
+
+  <label class="form-label">Quantidade em estoque</label>
+  <input class="form-control mb-2" type="number" name="quantidade" min="0"
+         value="<%= l ? l.quantidade : 1 %>" required>
+
+  <label class="form-label">Categoria</label>
+  <select class="form-select mb-2" name="categoriaId">
+    <option value="">Sem categoria</option>
+    <% categorias.forEach(c => { %>
+      <option value="<%= c.id %>" <%= l && l.categoriaId === c.id ? 'selected' : '' %>><%= c.nome %></option>
+    <% }) %>
+  </select>
+
+  <label class="form-label">Autores <small class="text-muted">(Ctrl + clique para escolher vários)</small></label>
+  <select class="form-select mb-3" name="autores" multiple size="5">
+    <% autores.forEach(a => { %>
+      <option value="<%= a.id %>" <%= selecionados.includes(a.id) ? 'selected' : '' %>><%= a.nome %></option>
+    <% }) %>
+  </select>
+
+  <button class="btn btn-success">Salvar</button>
+  <a href="/livros" class="btn btn-secondary">Cancelar</a>
+</form>
+
+<%- include('../partials/footer') %>
